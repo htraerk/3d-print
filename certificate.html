@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="certificate-record" content="">
+<title>FreeCAD Academy · Grade One Certificate</title>
+<style>
+:root{--night:#0d1a29;--ink:#182a39;--gold:#9f6c21;--mint:#9af5d8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#224455,#0d1a29 66%);color:#fff;font:16px/1.55 system-ui,sans-serif;min-height:100vh}main{max-width:1050px;margin:auto;padding:clamp(15px,4vw,44px)}header,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px}.brand{font-weight:750;letter-spacing:.02em}.brand small{color:var(--mint);display:block;text-transform:uppercase;letter-spacing:.13em;font-size:11px}button,input{font:inherit}button{cursor:pointer;border:1px solid #7c9cac;background:#172c3c;color:white;border-radius:9px;padding:8px 13px;font-weight:650}button:hover{background:#285771}button:focus-visible,input:focus-visible{outline:3px solid #4ac7ff;outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#113b41}.primary:hover{background:#bcffe9}.issue{max-width:630px;margin:30px auto;border:1px solid #537384;background:#102639;border-radius:17px;padding:clamp(18px,4vw,32px)}.issue h1{margin:0;font-size:clamp(25px,4vw,41px);letter-spacing:-.04em;line-height:1.1}.issue p{color:#cfdee7}.issue label{display:grid;gap:4px;margin:12px 0;font-weight:650}.issue input{padding:8px 10px;border:1px solid #7597a8;border-radius:8px;background:#fafcfe;color:#142637;min-width:0}.issue .actions{justify-content:start;margin:16px 0 0}.stage{position:relative}.paper{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#fffef8,#f4eddf);color:var(--ink);border-radius:12px;padding:clamp(35px,7vw,84px) clamp(24px,7vw,90px) clamp(29px,5vw,58px);text-align:center;box-shadow:0 26px 70px #0006}.paper::before{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid #b99553;border-radius:7px;pointer-events:none}.paper::after{content:"";position:absolute;z-index:-1;inset:17px;border:1px solid #d8c4a0;border-radius:4px;pointer-events:none}.paper.play{animation:unfold .85s cubic-bezier(.19,.8,.25,1) both}.paper.play .recipient{animation:rise .8s .24s ease both}.paper.play .seal{animation:stamp .68s .54s cubic-bezier(.19,1,.35,1) both}.paper.play .shine{animation:shine 1.4s .38s ease both}.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(103deg,transparent 30%,#fff9 51%,transparent 68%);transform:translateX(-100%);opacity:0}.seal{margin:auto auto 12px;display:grid;place-items:center;width:72px;height:72px;border:5px double #c3a365;border-radius:50%;background:radial-gradient(#245368,#112e3b);color:#f3d99f;font:700 21px Georgia,serif;box-shadow:0 5px 14px #90662240}.series{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:#765112}.paper h1{font:500 clamp(26px,5vw,49px)/1.12 Georgia,serif;margin:8px 0 17px}.paper p{margin:.45em 0}.recipient{font:500 clamp(28px,5vw,55px)/1.15 Georgia,serif;color:#123c50;overflow-wrap:anywhere;margin:8px auto 13px;padding:0 0 12px;border-bottom:1px solid #c6a76a;width:fit-content;max-width:100%}.course{font-weight:750;font-size:clamp(16px,2.5vw,23px)}.metadata{display:flex;gap:14px 34px;flex-wrap:wrap;justify-content:center;margin:23px 0 0}.metadata div{max-width:100%;overflow-wrap:anywhere}.metadata span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#755b31}.confetti{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}.stage+.actions{margin:16px 0 0}[hidden]{display:none!important}
+@keyframes unfold{from{opacity:0;transform:translateY(24px) scale(.96);clip-path:inset(4% 12% round 12px)}to{opacity:1;transform:none;clip-path:inset(0 round 12px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes stamp{0%{opacity:0;transform:scale(1.68) rotate(-20deg)}70%{opacity:1;transform:scale(.92) rotate(4deg)}100%{opacity:1;transform:none}}@keyframes shine{0%{opacity:0;transform:translateX(-100%)}20%,70%{opacity:.7}100%{opacity:0;transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{@page{size:landscape;margin:13mm}body{background:white;color:#182a39;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;margin:0;padding:0}header,.actions,.issue,.confetti,.shine{display:none!important}.paper{animation:none!important;clip-path:none!important;transform:none!important;opacity:1!important;box-shadow:none;break-inside:avoid}.paper *{animation:none!important}}
+</style>
+<main>
+<header><div class="brand">SeminarDD<small>FreeCAD Academy</small></div></header>
+<section class="issue" id="issue" hidden>
+<h1>Issue a Grade One certificate</h1>
+<p>Complete this after reviewing the learner’s FreeCAD model against the final blueprint.</p>
+<form id="issueForm">
+<label>Learner name<input name="name" autocomplete="off" maxlength="100" required></label>
+<label>Reviewed by<input name="reviewer" autocomplete="off" maxlength="100" required></label>
+<label>Completion date<input name="date" type="date" required></label>
+<div class="actions"><button class="primary">Preview certificate</button></div>
+</form>
+</section>
+<div class="stage" id="stage" hidden>
+<section class="paper" id="paper" aria-labelledby="certificateTitle">
+<div class="shine" aria-hidden="true"></div><div class="seal" aria-hidden="true">SD</div><div class="series">SeminarDD FreeCAD Academy</div>
+<h1 id="certificateTitle">Certificate of Completion</h1>
+<p>Awarded to</p><div class="recipient" id="recipient"></div>
+<p>for completing</p><p class="course">FreeCAD Academy · Grade One</p>
+<p>Final project · Mounting plate from engineering blueprint SDD-G1-01</p>
+<div class="metadata"><div><span>Completed</span><strong id="completed"></strong></div><div><span>Reviewed by</span><strong id="reviewer"></strong></div></div>
+</section>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</div>
+<div class="actions" id="certActions" hidden>
+<button id="replay">Replay reveal</button><button id="print">Print / Save PDF</button><button class="primary" id="download" hidden>Download learner’s HTML</button><button id="copy" hidden>Copy learner link</button><button id="edit" hidden>Edit details</button><span id="copyStatus" role="status"></span>
+</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const encode=record=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(record))));
+function readRecord(value){
+ try{
+  if(!value||value.length>3000)return null;
+  const obj=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value),c=>c.charCodeAt(0))));
+  const name=typeof obj?.name==='string'?obj.name.trim():'', reviewer=typeof obj?.reviewer==='string'?obj.reviewer.trim():'';
+  const date=obj?.date, time=Date.parse(date);
+  return name&&reviewer&&name.length<=100&&reviewer.length<=100&&typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===date?{name,reviewer,date}:null;
+ }catch{return null;}
+}
+const recordMeta=document.querySelector('meta[name="certificate-record"]');
+const hosted=/^https?:$/.test(location.protocol);
+const issued=readRecord(recordMeta.content)||readRecord(new URLSearchParams(location.hash.slice(1)).get("award"));
+const form=$('issueForm'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+let record=issued, frame=0;
+function reveal(){
+ const paper=$('paper'), canvas=$('confetti'), ctx=canvas.getContext('2d');
+ cancelAnimationFrame(frame);
+ ctx?.clearRect(0,0,canvas.width,canvas.height);
+ paper.classList.remove('play');
+ if(motion.matches)return;
+ void paper.offsetWidth;paper.classList.add('play');
+ if(!ctx)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);
+ const colors=['#9af5d8','#cb9e45','#29556a','#e4bf75'];
+ const particles=Array.from({length:48},(_,i)=>{
+  const angle=(.2+Math.random()*.6)*Math.PI,speed=110+Math.random()*275;
+  return {side:i%2,dx:Math.cos(angle)*speed,dy:-Math.sin(angle)*speed,spin:Math.random()*8-4,color:colors[i%colors.length],size:2+Math.random()*4};
+ });
+ const start=performance.now()+580;
+ function draw(now){
+  ctx.clearRect(0,0,w,h);
+  if(now<start){frame=requestAnimationFrame(draw);return;}
+  const t=(now-start)/1000;
+  for(const p of particles){
+   const x=w*(p.side?.72:.28)+(p.dx+(p.side?65:-65))*t,y=h*.60+p.dy*t+195*t*t;
+   ctx.save();ctx.translate(x,y);ctx.rotate(p.spin*t);ctx.globalAlpha=Math.max(0,1-t/1.65);ctx.fillStyle=p.color;ctx.fillRect(-p.size,-1.5,p.size*2,3);ctx.restore();
+  }
+  if(t<1.65)frame=requestAnimationFrame(draw);else ctx.clearRect(0,0,w,h);
+ }
+ frame=requestAnimationFrame(draw);
+}
+function show(value){
+ record=value;
+ $('recipient').textContent=value.name;
+ $('reviewer').textContent=value.reviewer;
+ $('completed').textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value.date+'T00:00:00Z'));
+ $('issue').hidden=true;$('stage').hidden=false;$('certActions').hidden=false;
+ $('edit').hidden=$('download').hidden=!!issued;
+ $('copy').hidden=!!issued||!hosted;
+ $('copyStatus').textContent='';
+ reveal();
+}
+function edit(){
+ $('stage').hidden=true;$('certActions').hidden=true;$('issue').hidden=false;
+ if(record){for(const key of ['name','reviewer','date'])form.elements[key].value=record[key];}
+}
+form.onsubmit=event=>{
+ event.preventDefault();
+ const values=Object.fromEntries(new FormData(form));
+ const candidate=readRecord(encode(values));
+ if(!candidate){alert('Enter a learner name, reviewer name, and a valid date.');return;}
+ show(candidate);
+};
+$('download').onclick=()=>{
+ if(!record)return;
+ const page=document.documentElement.cloneNode(true);
+ page.querySelector('meta[name="certificate-record"]').content=encode(record);
+ for(const id of ['issue','stage','certActions','edit','download','copy'])page.querySelector('#'+id).hidden=true;
+ page.querySelector('#paper').classList.remove('play');
+ page.querySelector('#copyStatus').textContent='';
+ for(const id of ['recipient','reviewer','completed'])page.querySelector('#'+id).textContent='';
+ const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+page.outerHTML],{type:'text/html;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;
+ link.download='FreeCAD-Grade-One-Certificate-'+(record.name.replace(/[^\p{L}\p{N} -]+/gu,'').trim().replace(/ +/g,'-').slice(0,65)||'Learner')+'.html';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
+};
+$('copy').onclick=async()=>{
+ const link=new URL(location.href);link.hash=new URLSearchParams({award:encode(record)}).toString();
+ try{await navigator.clipboard.writeText(link.href);$('copyStatus').textContent='Learner link copied.';}
+ catch{window.prompt('Copy the learner link',link.href);}
+};
+$('replay').onclick=reveal;$('print').onclick=()=>window.print();$('edit').onclick=edit;
+if(issued)show(issued);
+else{
+ const today=new Date();
+ form.elements.date.value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ edit();
+}
+</script>
+</html>
