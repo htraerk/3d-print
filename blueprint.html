@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeminarDD 3D Design Blueprint Builder</title>
+<style>
+:root{--nav:#142037;--ink:#17263f;--muted:#54647c;--line:#dbe4ef;--bg:#f1f5fa;--brand:#1759d1;--mint:#8ef3d5;--white:#fff;--shadow:0 14px 40px #16304c0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--brand)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3982ed;outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+.shell{min-height:100vh;display:grid;grid-template-columns:265px minmax(0,1fr)}aside{background:var(--nav);color:white;padding:27px 18px;position:sticky;top:0;height:100vh;overflow:auto;scrollbar-color:#596b87 var(--nav)}.brand{display:flex;align-items:center;gap:12px;margin:0 6px 26px;font-weight:750;font-size:20px;letter-spacing:-.03em}.mark{display:grid;place-items:center;width:40px;height:40px;background:var(--mint);color:#113747;border-radius:11px;font-size:14px;letter-spacing:.02em}.brand small{display:block;font-size:11px;letter-spacing:.08em;color:#b7c8df;font-weight:600}.progress{padding:12px 10px 15px;color:#c4d1e2;font-size:12px}.track{height:5px;background:#344563;border-radius:6px;overflow:hidden;margin-top:8px}.track div{height:100%;background:var(--mint);transition:width .35s}
+nav{display:grid;gap:3px}nav button{border:0;text-align:left;background:none;color:#c8d5e8;border-radius:8px;padding:8px 9px;display:grid;grid-template-columns:23px 1fr 14px;gap:6px;font-size:13px;align-items:center}nav button:hover{background:#233753}nav button[aria-current=step]{color:white;background:#304a72}nav span{color:#a9bedc;font-variant-numeric:tabular-nums;font-size:11px}nav b{color:var(--mint)}
+main{padding:25px clamp(17px,4vw,58px) 40px;max-width:1550px;width:100%;margin:auto;align-self:start}.toolbar,.pager,.cardHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar{margin-bottom:20px}.actions{display:flex;flex-wrap:wrap;gap:7px}.btn{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink);font-weight:650;transition:background .18s,transform .18s,border-color .18s}.btn:hover{background:#eaf2ff;border-color:#9ebce5;transform:translateY(-1px)}.primary{background:var(--brand);color:white;border-color:var(--brand)}.primary:hover{background:#1147ae}.quiet{color:var(--muted);font-size:13px}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#214c80,transparent 65%),linear-gradient(120deg,#15223b,#172c50);border-radius:20px;padding:clamp(22px,4vw,43px);color:white;box-shadow:var(--shadow);min-height:225px;display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,30%);align-items:center}.hero canvas{position:absolute;right:0;bottom:0;width:41%;height:100%;z-index:-1}.hero h1{font-size:clamp(27px,4.2vw,50px);line-height:1.08;letter-spacing:-.05em;margin:9px 0 12px;max-width:590px}.hero p{margin:0;color:#c7d8ee}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:var(--brand)}.hero .eyebrow{color:var(--mint)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 23px}.metric{border:1px solid var(--line);background:white;border-radius:13px;padding:13px 15px;box-shadow:var(--shadow)}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:clamp(15px,2.2vw,24px);letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(17px,3vw,30px);box-shadow:var(--shadow);animation:arrive .32s ease both}@keyframes arrive{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.035em;margin:5px 0}h3{margin:20px 0 8px;font-size:16px}.description{color:var(--muted);margin:5px 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}label.field{display:grid;align-content:start;gap:5px;min-width:0;font-weight:650;font-size:13px}.field small{font-weight:400;color:var(--muted)}input,textarea,select{width:100%;min-width:0;background:#f9fbfe;border:1px solid #cbd7e7;border-radius:8px;color:var(--ink);padding:9px 10px;transition:background .2s,border-color .2s}input:focus,textarea:focus,select:focus{background:white;border-color:var(--brand)}input[aria-invalid=true]{border-color:#b52333}textarea{min-height:85px;resize:vertical}.pager{margin-top:16px}.group{margin-top:19px}.rows{display:grid;gap:9px;margin:10px 0}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));align-items:end;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px;background:#f6f9fd}.row .btn{justify-self:start}.drop{margin:12px 0;display:block;text-align:center;padding:24px 12px;border:2px dashed #a8beda;border-radius:12px;background:#f5f9ff;cursor:pointer;transition:background .2s,border-color .2s}.drop.over,.drop:hover{background:#e2edff;border-color:var(--brand)}.drop input{max-width:290px;margin-top:8px}.attachments{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.attachment{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.attachment img{width:100%;height:120px;object-fit:contain;background:#f3f6fb}.attachment .actions{margin-top:8px}.infill{margin-top:20px;background:#142743;color:#d0e0f3;border-radius:14px;overflow:hidden}.infill canvas{width:100%;height:220px;display:block}.infill label{display:flex;gap:12px;align-items:center;padding:10px 15px}.infill input{padding:0;accent-color:#68e6c6}.infill p{margin:0;padding:0 15px 12px;font-size:12px}.results{margin-top:16px;padding:13px 16px;background:#edf5ff;border-radius:10px}.results dl,.print dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 15px;margin:0}.results dd,.print dd{margin:0;overflow-wrap:anywhere}.results dd{font-weight:700}.notice{position:fixed;bottom:18px;right:18px;max-width:min(480px,calc(100vw - 36px));padding:12px 15px;background:#172b48;color:white;border-radius:10px;box-shadow:0 8px 30px #0003;z-index:2}.notice:empty,.print{display:none}.mobile{display:none}
+@media(max-width:850px){.shell{grid-template-columns:205px minmax(0,1fr)}aside{padding-inline:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.shell{display:block}aside{display:none}.mobile{display:block;margin:0 0 12px}.hero{display:block;min-height:185px}.hero canvas{opacity:.4;width:58%}.hero h1{max-width:340px}.grid{grid-template-columns:1fr}.card{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{margin:13mm}@media print{body{background:white;color:black;font:10pt/1.4 Arial,sans-serif}.shell,.notice{display:none!important}.print{display:block}.print h1{font-size:24pt;margin:0}.print h2{font-size:15pt;border-bottom:1px solid #b3c0d1;padding-bottom:4px;break-after:avoid}.print h3{break-after:avoid}.print section{margin:0 0 14px}.print dl{margin:8px 0}.print dt,.print dd{white-space:pre-wrap}.print figure{margin:10px 0 15px;break-inside:avoid}.print img{display:block;max-width:100%;max-height:150mm;object-fit:contain}.print table{border-collapse:collapse;width:100%;table-layout:fixed}.print th,.print td{border:1px solid #c5cedb;text-align:left;padding:4px;overflow-wrap:anywhere;vertical-align:top}.print thead{display:table-header-group}.print tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><div class="mark" aria-hidden="true">SD</div><div>SeminarDD<small>DESIGN &amp; PRODUCTION</small></div></div>
+<div class="progress"><span id="progressText"></span><div class="track" aria-hidden="true"><div id="progressBar"></div></div></div>
+<nav id="nav" aria-label="Blueprint sections"></nav>
+</aside>
+<main>
+<div class="toolbar"><span class="quiet" id="saveStatus" role="status">Opening local draft…</span><div class="actions">
+<button class="btn" id="newProject">New</button><button class="btn" id="importProject">Import</button><button class="btn" id="exportProject">Export</button><button class="btn primary" id="printProject">Print / PDF</button>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+</div></div>
+<div class="hero"><div><div class="eyebrow">SeminarDD · Design workspace</div><h1>3D Design Blueprint Builder</h1><p id="projectTitle">Untitled project</p></div><canvas id="heroCanvas" aria-hidden="true"></canvas></div>
+<div class="metrics" aria-label="Production estimates">
+<div class="metric"><span>Filament / plate</span><strong id="metricMass">—</strong></div>
+<div class="metric"><span>Cost / good part</span><strong id="metricCost">—</strong></div>
+<div class="metric"><span>Good parts / day</span><strong id="metricCapacity">—</strong></div>
+<div class="metric"><span>Release status</span><strong id="metricApproval">Draft</strong></div>
+</div>
+<label class="mobile field">Blueprint section<select id="sectionPicker"></select></label>
+<article class="card" id="editor" aria-labelledby="sectionTitle"></article>
+<div class="pager"><button class="btn" id="previous">← Previous</button><button class="btn primary" id="next">Next →</button></div>
+</main>
+</div>
+<div class="notice" id="notice" role="status"></div>
+<div class="print" id="printSheet"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const f = (key, label, type = 'text', extra = {}) => ({key,label,type,...extra});
+const n = (key, label, max, extra = {}) => f(key,label,'number',{max,...extra});
+const t = (key,label,hint) => f(key,label,'textarea',{hint});
+const s = (key,label,options) => f(key,label,'select',{options:options.split('|')});
+const sections = [
+ ['Project brief','Identify the part and the revision being designed.',[
+ f('name','Part / project name'),f('code','Part number'),f('revision','Revision'),f('designer','Designer / employee'),f('department','Department / requester'),f('date','Design date','date'),t('purpose','Purpose and intended use','Describe the problem, end user and intended use.')],['name','code','revision','designer','purpose']],
+ ['Functional requirements','Define how the part must fit, work and hold up in service.',[
+ t('interfaces','Mating parts and installation'),t('performance','Functional requirements','Include load, units, motion, operating environment and expected life where applicable.'),t('acceptance','Acceptance criteria','Define measurable pass/fail limits.')],['performance','acceptance']],
+ ['Engineering dimensions','Use millimetres. Put critical features and their tolerances in the table.',[
+ n('length','Overall length (mm)'),n('width','Overall width (mm)'),n('height','Overall height (mm)'),n('tolerance','General ± tolerance (mm)'),t('datums','Datums, fit and measurement notes')],['length','width','height','tolerance']],
+ ['Drawings & CAD files','Attach revision-matched drawings, source CAD, and printable geometry.',[
+ f('cad','CAD software / source revision'),f('drawingNo','Drawing number / revision'),t('drawingNotes','Views, scale and drawing notes','Include orthographic, isometric, section or detail views as needed.')],['drawingNo']],
+ ['Materials','Record the H3C filament grade and feed diameter. Match each material to its installed PrintTool and feed path.',[
+ s('material','Primary polymer','PLA|PLA+|PETG|PCTG|TPU|EVA|PE|PP|PHA|PVA|BVOH|Support filament|ABS|ASA|HIPS|PA|PAHT|PC|PET|PPA|PPS|CF / GF reinforced|Other'),f('grade','Brand, grade and lot'),s('diameter','Primary filament diameter (mm)','1.75|2.85'),n('density','Density (g/cm³)'),t('conditioning','Drying, storage and material restrictions')],['material','grade','diameter']],
+ ['Colours & finish','Specify each colour, its location and how the finish will be checked.',[
+ f('finish','Surface finish'),t('colourNotes','Colour matching and finish criteria')],[]],
+ ['Infill & shells','Set the internal structure and shell thickness for the intended load and surface finish.',[
+ s('pattern','Infill pattern','Grid|Gyroid|Triangles|Honeycomb|Rectilinear|Cubic'),n('infill','Infill density (%)',100),n('walls','Wall loops',undefined,{integer:true}),n('top','Top layers',undefined,{integer:true}),n('bottom','Bottom layers',undefined,{integer:true}),n('infillAngle','Sparse infill direction (°)',360),t('infillNotes','Load direction and local overrides')],['pattern','infill','walls','top','bottom']],
+ ['Printing settings','Copy the settings from the sliced Bambu Studio H3C plate. Temperature limits are hardware ceilings.',[
+ f('printer','Printer model','text',{fixed:true}),f('slicer','Bambu Studio version / H3C process preset'),s('nozzle','Primary PrintTool nozzle (mm)','0.2|0.4|0.6|0.8'),n('layer','Layer height (mm)'),n('nozzleTemp','Primary nozzle temperature (°C)',350),n('bedTemp','Bed temperature (°C)',120),n('chamber','Active chamber temperature (°C)',65),n('speed','Print speed (mm/s)'),n('fan','Cooling fan (%)',100),s('plate','H3C build plate','Textured PEI Plate|Smooth PEI Plate|Cool Plate SuperTack|Other'),f('filamentPreset','Bambu Studio filament preset(s)'),f('calibration','Flow calibration / pressure advance reference'),t('profileNotes','Flow, line width and profile overrides')],['printer','slicer','nozzle','layer']],
+ ['Orientation & supports','Document plate layout, support strategy and removal steps.',[
+ f('orientation','Build orientation / bed-facing surface'),n('buildX','Oriented plate envelope X (mm)',330),n('buildY','Oriented plate envelope Y (mm)',320),n('buildZ','Oriented plate envelope Z (mm)',325),s('supportType','Support type','None|Normal|Tree|Custom'),s('adhesion','Adhesion aid','None|Skirt|Brim|Raft|Other'),f('interfaceMaterial','Support interface material / PrintTool'),t('supportNotes','Support placement, interface settings and plate layout')],['orientation','supportType','adhesion','buildX','buildY','buildZ']],
+ ['Filament usage','Enter slicer values per plate and per filament. Use net part mass in this table.',[
+ s('usageSource','Source','Slicer estimate|Measured'),t('usageNotes','Slicer or scale reference')],['usageSource']],
+ ['Waste & yield','Assign support, purge and adhesion mass once. Rejected parts are reflected in the reject rate.',[
+ n('supportMass','Supports (g / plate)'),n('purgeMass','Flush / purge tower (g / plate)'),n('adhesionMass','Skirt, brim and raft (g / plate)'),n('otherWaste','Other process waste (g / plate)'),n('reject','Expected reject rate (%)',100),t('wasteNotes','Waste measurement and reduction actions')],['reject']],
+ ['Cost estimate','Costs use Thai baht and expected good output. Enter zero for charges that do not apply.',[
+ n('power','Average loaded printer draw (kW)'),n('tariff','Electricity (THB/kWh)'),n('machineRate','Machine cost excluding power (THB/h)'),n('laborTime','Active labour (min / plate)'),n('laborRate','Labour (THB/h)'),n('packaging','Packaging (THB / good part)'),n('otherCost','Other costs (THB / plate)')],['power','tariff','machineRate','laborTime','laborRate','packaging','otherCost']],
+ ['Production capacity','Plan from complete plates per printer per day, including turnaround time and downtime.',[
+ n('plateParts','Parts / plate',undefined,{integer:true}),n('printHours','Print time (h / plate)'),n('turnaround','Turnaround (min / plate)'),n('printers','Identical printers',undefined,{integer:true}),n('hoursDay','Scheduled hours / printer / day',24),n('availability','Printer availability (%)',100),n('target','Target good parts',undefined,{integer:true})],['plateParts','printHours','turnaround','printers','hoursDay','availability','target']],
+ ['Post-processing & QC','Specify cleanup, assembly, inspection and packaging before release.',[
+ t('post','Post-processing and assembly steps'),t('inspection','Inspection plan','Include tools, sample size and critical checkpoints.'),t('packing','Packaging and labelling instructions')],['post','inspection']],
+ ['Prototype testing','Record the tested revision, sample size and measured results.',[
+ f('prototypeRev','Prototype revision'),f('tester','Tested by'),f('testDate','Test date','date'),n('samples','Samples tested',undefined,{integer:true}),t('corrective','Defects, corrective actions and retest plan')],['prototypeRev','tester','testDate','samples']],
+ ['Employee approval','Record employee handoff and reviewer decision for this blueprint revision.',[
+ f('preparedBy','Prepared by'),f('reviewer','Reviewer / approver'),f('reviewDate','Decision date','date'),s('decision','Decision','Draft|Submitted|Changes requested|Approved|Rejected'),t('reviewNotes','Review comments / release conditions')],['preparedBy','reviewer','reviewDate','decision']]
+];
+const tables = {
+ 2:{title:'Critical dimensions',add:'Add dimension',fields:[f('feature','Feature / datum'),n('nominal','Nominal (mm)',undefined,{min:-1e9}),n('minus','− tolerance (mm)'),n('plus','+ tolerance (mm)'),f('method','Gauge / method')]},
+ 5:{title:'Colour schedule',add:'Add colour',fields:[f('location','Part / region'),f('colour','Colour name / code'),f('slot','PrintTool / AMS 3H slot'),f('finish','Finish / reference','text',{optional:true})]},
+ 9:{title:'Filament by spool',add:'Add filament',fields:[f('spool','Material / colour / spool'),s('tool','H3C PrintTool','1|2|3|4|5|6|7|8|9'),f('feed','AMS 3H slot / external feed'),s('toolNozzle','Tool nozzle (mm)','0.2|0.4|0.6|0.8'),s('feedDiameter','Filament diameter (mm)','1.75|2.85'),n('net','Net part mass (g / plate)'),n('metres','Net length (m / plate)',undefined,{optional:true}),n('rate','Spool price (THB/kg)'),n('waste','Process waste (g / plate)',undefined,{optional:true})]},
+ 14:{title:'Prototype test results',add:'Add test',fields:[f('test','Test / feature'),f('criterion','Target / tolerance'),f('actual','Actual result / units'),s('result','Outcome','Pass|Fail|Pending')]}
+};
+const blank = () => ({format:'SeminarDDBlueprint',version:1,values:{printer:'Bambu Lab H3C',diameter:'1.75'},rows:{},files:[], approval:''});
+let project = blank(), active = 0, db, writeQueue = Promise.resolve(), sequence = 0, noticeTimer, ready = false, uploadJob = null;
+const safe = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const valid = (field,value) => {
+ if (typeof value !== 'string' || value.length > 20000 || !value.trim()) return false;
+ if (field.type === 'select') return field.options.includes(value);
+ if (field.type === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value;
+ if (field.type !== 'number') return true;
+ const number = Number(value);
+ return Number.isFinite(number) && number >= (field.min ?? 0) && number <= (field.max ?? 1e9) && (!field.integer || Number.isInteger(number));
+};
+const fields = Object.fromEntries(sections.flatMap(section=>section[2]).map(field=>[field.key,field]));
+const V = key => project.values[key] ?? '';
+const list = index => project.rows[index] ?? [];
+const num = (value,field) => valid(field,value) ? Number(value) : null;
+const get = key => num(V(key),fields[key]);
+const fmt = (value,digits=2) => value === null || !Number.isFinite(value) ? '—' : value.toLocaleString('en-TH',{maximumFractionDigits:digits});
+const baht = value => value === null ? '—' : '฿' + fmt(value);
+const round = value => Math.round(value * 1e8) / 1e8;
+const all = (...values) => values.every(value=>value !== null);
+function calculate() {
+ const fil = list(9);
+ const read = (row,key) => num(row[key],tables[9].fields.find(field=>field.key===key));
+ const net = fil.length && fil.every(row=>read(row,'net')!==null) ? fil.reduce((sum,row)=>sum+read(row,'net'),0) : null;
+ const wasteKeys = ['supportMass','purgeMass','adhesionMass','otherWaste'];
+ const waste = wasteKeys.reduce((sum,key)=>sum+(get(key) ?? 0),0);
+ const wasteValid = wasteKeys.every(key=>V(key)==='' || get(key)!==null);
+ const allocated = fil.reduce((sum,row)=>sum+(read(row,'waste') ?? 0),0);
+ const balanced = wasteValid && fil.every(row=>!row.waste || read(row,'waste')!==null) && Math.abs(waste-allocated)<0.0001;
+ const mass = net === null || !wasteValid ? null : net+waste;
+ const metres = fil.length && fil.every(row=>read(row,'metres')!==null) ? fil.reduce((sum,row)=>sum+read(row,'metres'),0) : null;
+ const material = net!==null && balanced && fil.every(row=>read(row,'rate')!==null)
+  ? fil.reduce((sum,row)=>sum+(read(row,'net')+(read(row,'waste') ?? 0))*read(row,'rate')/1000,0) : null;
+ const parts = get('plateParts'), reject = get('reject'), hours = get('printHours'), turn = get('turnaround');
+ const good = all(parts,reject) ? parts*(1-reject/100) : null;
+ const power = get('power'), tariff = get('tariff'), machineRate = get('machineRate'), laborTime = get('laborTime'), laborRate = get('laborRate'), pack = get('packaging'), other = get('otherCost');
+ const electricity = all(hours,power,tariff) ? hours*power*tariff : null;
+ const machine = all(hours,turn,machineRate) ? (hours+turn/60)*machineRate : null;
+ const labor = all(laborTime,laborRate) ? laborTime*laborRate/60 : null;
+ const plateCost = all(material,electricity,machine,labor,other,pack,good) ? material+electricity+machine+labor+other+pack*good : null;
+ const unit = plateCost!==null && good>0 ? plateCost/good : null;
+ const cycle = all(hours,turn) ? hours+turn/60 : null;
+ const printers = get('printers'), day = get('hoursDay'), avail = get('availability'), target = get('target');
+ const platesDay = cycle>0 && all(printers,day,avail) ? Math.floor(round(day*avail/100/cycle))*printers : null;
+ const capacity = all(platesDay,good) ? platesDay*good : null;
+ return {net,waste:wasteValid?waste:null,allocated,mass,metres,balanced,material,electricity,machine,labor,plateCost,unit,good,cycle,platesDay,capacity,
+  wastePercent:mass>0 ? 100*waste/mass : null,
+  days:capacity>0 && target!==null ? Math.ceil(round(target/capacity)) : null,
+  batchCost:unit!==null && good>0 && target!==null ? Math.ceil(round(target/good))*plateCost : null};
+}
+const imageTypes = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'};
+const extension = name => name.split('.').pop().toLowerCase();
+const fileTypes = [...Object.keys(imageTypes),'pdf','svg','stl','step','stp','3mf','fcstd','dxf','obj','gcode'];
+const maxFile = 20 * 1024 * 1024, maxTotal = 60 * 1024 * 1024;
+const sizeOf = data => data.length/4*3 - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0);
+const rowReady = (index,row) => tables[index].fields.every(field=>field.optional && !row[field.key] || valid(field,row[field.key]));
+function complete(index) {
+ const required = sections[index][3].every(key=>valid(fields[key],V(key))) && sections[index][2].every(field=>!V(field.key)||valid(field,V(field.key)));
+ if (!required) return false;
+ if (tables[index] && index!==2 && (!list(index).length || !list(index).every(row=>rowReady(index,row)))) return false;
+ if (index===2 && (!['length','width','height'].every(key=>get(key)>0) || !list(index).every(row=>rowReady(index,row)))) return false;
+ if (index===3) return project.files.length>0;
+ if (index===8) return ['buildX','buildY','buildZ'].every(key=>get(key)>0);
+ if (index===11) return calculate().unit!==null;
+ if (index===12) return get('plateParts')>0 && get('printers')>0 && get('printHours')>0;
+ if (index===14) return get('samples')>0 && list(index).every(row=>row.result==='Pass') && V('revision').trim()===V('prototypeRev').trim();
+ if (index===15) return releaseStatus()==='Approved';
+ return true;
+}
+function releaseStatus() {
+ if (V('decision')==='Approved') return project.approval && project.approval===V('revision').trim() &&
+  sections.slice(0,15).every((_,index)=>complete(index)) && ['preparedBy','reviewer','reviewDate'].every(key=>valid(fields[key],V(key))) ? 'Approved' : 'Draft';
+ return V('decision') || 'Draft';
+}
+function toast(message) { $('notice').textContent=message; clearTimeout(noticeTimer); noticeTimer=setTimeout(()=>$('notice').textContent='',6500); }
+function invalidateApproval() {
+ if (!project.approval) return;
+ project.approval='';
+ project.values.decision='Submitted';
+ toast('Blueprint changed. The reviewer must approve this revision again.');
+}
+function openDB() {
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('SeminarDD-H3C-Blueprint',1);
+  const timeout=setTimeout(()=>reject(new Error('Storage did not respond')),4000);
+  request.onupgradeneeded=()=>request.result.createObjectStore('drafts');
+  request.onsuccess=()=>{clearTimeout(timeout);resolve(request.result);};
+  request.onerror=()=>{clearTimeout(timeout);reject(request.error);};
+  request.onblocked=()=>{clearTimeout(timeout);reject(new Error('Storage is busy'));};
+ });
+}
+function storage(mode, action) {
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('drafts',mode), req=action(tx.objectStore('drafts'));
+  tx.oncomplete=()=>resolve(req.result);
+  tx.onabort=tx.onerror=()=>reject(tx.error || req.error);
+ });
+}
+function save() {
+ if (!db) { $('saveStatus').textContent='Autosave unavailable · export to keep changes'; return; }
+ const ticket=++sequence;
+ $('saveStatus').textContent='Saving locally…';
+ writeQueue=writeQueue.then(async()=>{
+  if (ticket!==sequence) return;
+  try {
+   await storage('readwrite',store=>store.put(project,'current'));
+   if(ticket===sequence) $('saveStatus').textContent='✓ Saved on this device';
+  } catch {
+   if(ticket===sequence) $('saveStatus').textContent='Autosave failed · export to keep changes';
+  }
+ });
+}
+function fieldHTML(field,value='',row) {
+ const attrs = row===undefined ? 'data-key="'+field.key+'"' : 'data-key="'+field.key+'" data-row="'+row+'"';
+ let control;
+ if (field.type==='textarea') control='<textarea '+attrs+' maxlength="20000">'+safe(value)+'</textarea>';
+ else if (field.type==='select') control='<select '+attrs+'><option value="">Select…</option>'+field.options.map(option=>'<option'+(option===value?' selected':'')+(option==='Approved'?' disabled':'')+'>'+safe(option)+'</option>').join('')+'</select>';
+ else {
+  const limits=field.type==='number' ? ' min="'+(field.min??0)+'" max="'+(field.max??1e9)+'" step="'+(field.integer?'1':'any')+'"' : ' maxlength="20000"';
+  control='<input type="'+field.type+'" '+attrs+limits+' value="'+safe(value)+'"'+(field.fixed?' readonly':'')+'>';
+ }
+ return '<label class="field'+(field.type==='textarea'?' wide':'')+'">'+field.label+control+(field.hint?'<small>'+safe(field.hint)+'</small>':'')+'</label>';
+}
+function tableHTML(index) {
+ const table=tables[index];
+ return '<div class="group"><h3>'+table.title+'</h3><div class="rows" id="rows">'+list(index).map((row,i)=>'<div class="row" role="group" aria-label="'+table.title+' row '+(i+1)+'">'+table.fields.map(field=>fieldHTML(field,row[field.key],i)).join('')+'<button class="btn" data-remove-row="'+i+'" aria-label="Remove row '+(i+1)+'">Remove</button></div>').join('')+'</div><button class="btn" id="addRow">＋ '+table.add+'</button></div>';
+}
+function fileURL(file) {
+ const bytes=Uint8Array.from(atob(file.data),character=>character.charCodeAt(0));
+ return URL.createObjectURL(new Blob([bytes],{type:imageTypes[extension(file.name)] || 'application/octet-stream'}));
+}
+let previewURLs=[];
+function filesHTML() {
+ return '<label class="drop" id="drop"><strong>Drop drawings and CAD files here</strong><br><span class="quiet">Images, PDF, CAD and slicer files · 20 MB each · 60 MB per project</span><br><input id="filePicker" type="file" multiple accept="'+fileTypes.map(type=>'.'+type).join(',')+'"></label><div class="attachments">'+project.files.map((file,index)=>{
+  let preview='';
+  if (imageTypes[extension(file.name)]) { const url=fileURL(file); previewURLs.push(url); preview='<img src="'+url+'" alt="'+safe(file.name)+'">'; }
+  return '<div class="attachment">'+preview+'<strong>'+safe(file.name)+'</strong><div class="quiet">'+fmt(sizeOf(file.data)/1024,0)+' KB</div><div class="actions"><button class="btn" data-download="'+index+'">Download</button><button class="btn" data-remove-file="'+index+'">Remove</button></div></div>';
+ }).join('')+'</div>';
+}
+function results(index,c) {
+ const g=value=>value===null?'—':fmt(value)+' g';
+ const h=value=>value===null?'—':fmt(value)+' h';
+ const p=value=>value===null?'—':fmt(value)+'%';
+ if(index===9) return [['Net part filament / plate',g(c.net)],['Net length / plate',c.metres===null?'—':fmt(c.metres)+' m'],['Total consumed / plate',g(c.mass)]];
+ if(index===10) return [['Process waste / plate',g(c.waste)],['Waste assigned to spools',g(c.allocated)],['Process waste share',p(c.wastePercent)],['Allocation',c.balanced?'Balanced':'Match spool waste to total process waste'],['Expected good parts / plate',fmt(c.good)]];
+ if(index===11) return [['Filament incl. process waste',baht(c.material)],['Electricity',baht(c.electricity)],['Machine time incl. turnaround',baht(c.machine)],['Active labour',baht(c.labor)],['Total expected cost / plate',baht(c.plateCost)],['Cost / expected good part',baht(c.unit)],['Target cost, rounded to plates',baht(c.batchCost)]];
+ if(index===12) return [['Cycle incl. turnaround',h(c.cycle)],['Whole plates / day',fmt(c.platesDay,0)],['Expected good parts / day',fmt(c.capacity)],['Production days for target',fmt(c.days,0)]];
+ return [];
+}
+function definition(items) {return '<dl>'+items.map(([label,value])=>'<dt>'+safe(label)+'</dt><dd>'+safe(value)+'</dd>').join('')+'</dl>';}
+function selectSection(index, focus=false) {
+ active=Math.min(sections.length-1,Math.max(0,index));
+ render();
+ if(focus) { $('sectionTitle').focus({preventScroll:true}); $('editor').scrollIntoView({block:'nearest'}); }
+}
+function render() {
+ previewURLs.forEach(url=>URL.revokeObjectURL(url));
+ previewURLs=[];
+ const [title,description,sectionFields]=sections[active];
+ $('editor').innerHTML='<div class="eyebrow">Section '+String(active+1).padStart(2,'0')+' / 16</div><h2 tabindex="-1" id="sectionTitle">'+title+'</h2><p class="description">'+description+'</p><div class="grid">'+sectionFields.map(field=>fieldHTML(field,V(field.key))).join('')+'</div>'+
+ (tables[active]?tableHTML(active):'')+(active===3?filesHTML():'')+
+ (active===6?'<div class="infill"><canvas id="infillCanvas" role="img" aria-label="Illustration of selected infill pattern"></canvas><label>Layer preview <input id="previewLayer" type="range" min="0" max="12" value="0"></label><p>Illustrative layer view. Verify actual paths and material use in Bambu Studio.</p></div>':'')+
+ ([2,8,9,10,11,12,15].includes(active)?'<div class="results" id="results"></div>':'')+
+ (active===15?'<p class="quiet">Approval is recorded for this revision in the offline project. All preceding sections must be complete and the matching prototype tests must pass.</p><button class="btn primary" id="approve">Approve current revision</button>':'');
+ $('sectionPicker').value=active;
+ $('previous').disabled=active===0;
+ $('next').textContent=active===15?'Print / PDF':'Next →';
+ $('editor').getAnimations?.().forEach(animation=>{animation.cancel();animation.play();});
+ if(active===3) bindDrop();
+ if(active===6) {
+  $('previewLayer').oninput=()=>drawCanvases();
+ }
+ refresh();
+}
+function refresh() {
+ const c=calculate(), status=releaseStatus();
+ $('projectTitle').textContent=[V('name')||'Untitled project',V('code'),V('revision')?'Rev '+V('revision'):'','Bambu Lab H3C'].filter(Boolean).join(' · ');
+ $('metricMass').textContent=c.mass===null?'—':fmt(c.mass)+' g';
+ $('metricCost').textContent=baht(c.unit);
+ $('metricCapacity').textContent=fmt(c.capacity);
+ $('metricApproval').textContent=status;
+ let done=0;
+ [...$('nav').children].forEach((button,index)=>{
+  const finished=complete(index);
+  if(finished) done++;
+  button.setAttribute('aria-current',index===active?'step':'false');
+  button.lastElementChild.textContent=finished?'✓':'';
+ });
+ $('progressText').textContent=done+' of 16 sections complete';
+ $('progressBar').style.width=(done/16*100)+'%';
+ if($('results')) {
+  let items=results(active,c);
+  if(active===15) items=[['Release status',status],['Approved revision',status==='Approved'?project.approval:'—']];
+  if(active===2 || active===8) {
+   const axes=['buildX','buildY','buildZ'].map(key=>Number(V(key)));
+   items=[['H3C build volume (X × Y × Z)','330 × 320 × 325 mm'],['Oriented envelope',axes.every(v=>v>0)?(axes.some((v,i)=>v>[330,320,325][i])?'Exceeds H3C build volume':'Within nominal H3C build volume. Confirm clearance in Bambu Studio.'):'Enter oriented plate dimensions in section 09.']];
+  }
+  $('results').innerHTML=definition(items);
+ }
+ drawCanvases();
+}
+function download(blobOrURL,name) {
+ const url=typeof blobOrURL==='string'?blobOrURL:URL.createObjectURL(blobOrURL);
+ const link=document.createElement('a'); link.href=url; link.download=name; document.body.append(link); link.click(); link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function bindDrop() {
+ const drop=$('drop'), picker=$('filePicker');
+ for(const event of ['dragenter','dragover']) drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('over');});
+ drop.addEventListener('dragleave',e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over');});
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');attachFiles([...e.dataTransfer.files]);});
+ picker.onchange=()=>{attachFiles([...picker.files]);picker.value='';};
+}
+function encode(file) {
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(file);
+ });
+}
+async function attachFiles(incoming) {
+ if(uploadJob) return toast('Wait for the current attachment upload to finish.');
+ const loadedFor=project;
+ uploadJob=loadedFor;
+ let total=project.files.reduce((sum,file)=>sum+sizeOf(file.data),0), skipped=[], added=[];
+ for(const file of incoming) {
+  if(!fileTypes.includes(extension(file.name)) || !file.size || file.size>maxFile || total+file.size>maxTotal || project.files.length+added.length>=100){skipped.push(file.name);continue;}
+  try {added.push({name:file.name,data:await encode(file)});total+=file.size;}
+  catch {skipped.push(file.name);}
+ }
+ if(project===loadedFor && added.length) { invalidateApproval(); project.files.push(...added); $('printSheet').replaceChildren(); if(active===3)render();else refresh(); save(); }
+ if(skipped.length) toast('Could not attach '+skipped.length+' file(s). Check file type and size limits. '+skipped.slice(0,3).join(', '));
+ uploadJob=null;
+}
+function cleanProject(raw) {
+ if(raw?.format!=='SeminarDDBlueprint' || raw.version!==1 || !raw.values || !raw.rows || !Array.isArray(raw.files) || raw.files.length>100) throw new Error('Choose a SeminarDD Blueprint JSON export.');
+ const result=blank();
+ for(const [key,field] of Object.entries(fields)) {
+  const value=raw.values[key];
+  if(field.fixed) continue;
+  if(typeof value==='string' && value.length<=20000 && (!['select','date'].includes(field.type) || !value || valid(field,value)))result.values[key]=value;
+ }
+ for(const [index,table] of Object.entries(tables)) {
+  const rows=raw.rows[index] ?? [];
+  if(!Array.isArray(rows) || rows.length>200) throw new Error('A section exceeds the 200-row limit.');
+  result.rows[index]=rows.map(row=>Object.fromEntries(table.fields.map(field=>{
+   const value=row?.[field.key];
+   return [field.key,typeof value==='string' && value.length<=20000 && (field.type!=='select'||valid(field,value))?value:''];
+  })));
+ }
+ let total=0;
+ for(const file of raw.files) {
+  if(typeof file?.name!=='string' || file.name.length>255 || !fileTypes.includes(extension(file.name)) || typeof file.data!=='string' ||
+    !file.data || file.data.length%4!==0 || sizeOf(file.data)>maxFile || /[^A-Za-z0-9+/=]/.test(file.data) || /=/.test(file.data.slice(0,-2))) throw new Error('An attached file is invalid or too large.');
+  total+=sizeOf(file.data);
+  if(total>maxTotal) throw new Error('Attachments exceed 60 MB.');
+  result.files.push({name:file.name,data:file.data});
+ }
+ result.approval=typeof raw.approval==='string' && raw.approval===result.values.revision?.trim()?raw.approval:'';
+ return result;
+}
+function canvasFrame(canvas){
+ const {width:w,height:h}=canvas.getBoundingClientRect(), scale=Math.min(devicePixelRatio||1,2);
+ if(w<32||h<32)return null;
+ canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+ const ctx=canvas.getContext('2d'); if(!ctx)return null;
+ ctx.scale(scale,scale); return {ctx,w,h};
+}
+function patternLines(ctx,w,h,pattern,density,layer){
+ if(!density)return;
+ ctx.strokeStyle='#8ef3d5';ctx.lineWidth=1.5;ctx.beginPath();
+ if(density===100){ctx.fillStyle='#509c95';ctx.fillRect(0,0,w,h);return;}
+ const gap=13+(100-density)*.45, phase=layer*2;
+ const line=(x,y,a,b)=>{ctx.moveTo(x,y);ctx.lineTo(a,b);};
+ if(pattern==='Gyroid'){
+  for(let y=-gap;y<h+gap;y+=gap){
+   ctx.moveTo(0,y+gap*.3*Math.sin(phase/gap));
+   for(let x=1;x<=w+4;x+=3)ctx.lineTo(x,y+gap*.3*Math.sin((x+phase)/gap*Math.PI));
+  }
+ } else if(pattern==='Honeycomb'){
+  const r=gap*.50, dy=r*Math.sqrt(3);
+  for(let i=-1;i<w/(r*1.5)+2;i++)for(let j=-1;j<h/dy+2;j++){
+   const x=i*r*1.5+phase%gap,y=(j+(Math.abs(i)%2)*.5)*dy;
+   for(let k=0;k<6;k++){
+    const a=k*Math.PI/3,b=(k+1)*Math.PI/3;
+    line(x+r*Math.cos(a),y+r*Math.sin(a),x+r*Math.cos(b),y+r*Math.sin(b));
+   }
+  }
+ } else if(pattern==='Grid'){
+  for(let x=phase%gap;x<w;x+=gap)line(x,0,x,h);
+  for(let y=phase%gap;y<h;y+=gap)line(0,y,w,y);
+ } else {
+  for(let x=-h+phase%gap;x<w+h;x+=gap){
+   if(pattern!=='Rectilinear'||layer%2===0)line(x,0,x+h,h);
+   if(pattern!=='Rectilinear'||layer%2===1)line(x+(pattern==='Cubic'?gap/2:0),0,x-h,h);
+  }
+  if(pattern==='Triangles')for(let y=0;y<h;y+=gap/2)line(0,y,w,y);
+ }
+ ctx.stroke();
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const heroStart=performance.now();
+let heroRequest=0;
+function drawHero(time){
+ const frame=canvasFrame($('heroCanvas'));
+ if(!frame)return;
+ const {ctx,w,h}=frame, scale=Math.min(w/245,h/165);
+ const elapsed=motion.matches?1:Math.min(1,(time-heroStart)/800), eased=1-(1-elapsed)**3;
+ ctx.translate(w*.49,h*.52+20*(1-eased));ctx.scale(scale,scale);ctx.transform(1,.43,-1,.43,0,0);
+ ctx.globalAlpha=eased;
+ for(let i=7;i>=0;i--){
+  ctx.beginPath();ctx.roundRect(-54+i*4,-54+i*4,108,108,8);
+  ctx.fillStyle=i?'#233e61':'#2e5375';ctx.fill();ctx.strokeStyle='#76abb9';ctx.lineWidth=1;ctx.stroke();
+ }
+ ctx.beginPath();ctx.roundRect(-47,-47,94,94,6);ctx.clip();ctx.translate(-47,-47);
+ patternLines(ctx,94,94,V('pattern')||'Gyroid',get('infill')??32,0);
+ if(elapsed<1)heroRequest=requestAnimationFrame(drawHero);
+}
+function drawCanvases(){
+ cancelAnimationFrame(heroRequest);drawHero(performance.now());
+ const canvas=$('infillCanvas');
+ if(!canvas)return;
+ const frame=canvasFrame(canvas);
+ if(!frame)return;
+ const {ctx,w,h}=frame, density=get('infill'), pattern=V('pattern'), layer=Number($('previewLayer').value);
+ ctx.save();ctx.beginPath();ctx.roundRect(12,12,w-24,h-46,12);ctx.clip();
+ ctx.fillStyle='#203c5b';ctx.fill();ctx.translate(12,12);
+ if(pattern&&density!==null)patternLines(ctx,w-24,h-46,pattern,density,layer);
+ ctx.restore();ctx.fillStyle='#d0e0f3';ctx.font='13px system-ui';
+ ctx.fillText(pattern&&density!==null?pattern+' · '+density+'% · Layer '+layer:'Choose a pattern and density',14,h-12,w-28);
+}
+function printBlueprint(){
+ const c=calculate();
+ $('printSheet').innerHTML='<header><p>SeminarDD · Bambu Lab H3C</p><h1>'+safe(V('name')||'Untitled blueprint')+'</h1><p>'+safe([V('code'),V('revision')?'Rev '+V('revision'):'',releaseStatus()].filter(Boolean).join(' · '))+'</p></header>'+
+ sections.map(([title,,sectionFields],index)=>{
+  let body=definition(sectionFields.map(field=>[field.label,V(field.key)||'—']));
+  if(tables[index]&&list(index).length){
+   const table=tables[index];
+   body+='<h3>'+table.title+'</h3><table><thead><tr>'+table.fields.map(field=>'<th>'+field.label+'</th>').join('')+'</tr></thead><tbody>'+
+    list(index).map(row=>'<tr>'+table.fields.map(field=>'<td>'+safe(row[field.key]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  if(index===3)body+=project.files.map(file=>{
+   const mime=imageTypes[extension(file.name)];
+   if(!mime)return '<p>Attached in project export: '+safe(file.name)+'</p>';
+   return '<figure><img src="data:'+mime+';base64,'+file.data+'" alt=""><figcaption>'+safe(file.name)+'</figcaption></figure>';
+  }).join('');
+  if(index===15)body+=definition([['Release status',releaseStatus()],['Approved revision',releaseStatus()==='Approved'?project.approval:'—']]);
+  const computed=results(index,c);
+  if(computed.length)body+=definition(computed);
+  return '<section><h2>'+String(index+1).padStart(2,'0')+' · '+title+'</h2>'+body+'</section>';
+ }).join('');
+}
+async function printNow(){
+ if(!ready||uploadJob)return toast('Wait for the project to finish loading.');
+ printBlueprint();
+ await Promise.all([...$('printSheet').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+ window.print();
+}
+window.addEventListener('beforeprint',()=>{if(!$('printSheet').innerHTML)printBlueprint();});
+window.addEventListener('afterprint',()=>$('printSheet').replaceChildren());
+function newDraft(next){project=next;$('printSheet').replaceChildren();selectSection(0);save();}
+$('editor').addEventListener('input',event=>{
+ const input=event.target,key=input.dataset.key,row=input.dataset.row;
+ if(!key||input.readOnly)return;
+ const target=row===undefined?project.values:list(active)[Number(row)];
+ const field=row===undefined?fields[key]:tables[active].fields.find(item=>item.key===key);
+ if(!target||target[key]===input.value)return;
+ invalidateApproval();
+ target[key]=input.value;
+ input.setAttribute('aria-invalid',String(input.validity.badInput||!!input.value&&!valid(field,input.value)));
+ if(active===15&&key!=='decision')$('editor').querySelector('[data-key="decision"]').value=V('decision');
+ $('printSheet').replaceChildren();refresh();save();
+});
+$('editor').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const {removeRow,removeFile,download:index}=button.dataset;
+ if(index!==undefined){const file=project.files[Number(index)];download(fileURL(file),file.name);return;}
+ if(button.id==='approve'){
+  const missing=sections.slice(0,15).flatMap(([title],i)=>complete(i)?[]:[title]);
+  if(missing.length)return toast('Complete before approval: '+missing.join(', '));
+  if(!['preparedBy','reviewer','reviewDate'].every(key=>valid(fields[key],V(key))))return toast('Enter the preparer, reviewer and decision date.');
+  project.approval=V('revision').trim();project.values.decision='Approved';
+ } else if(button.id==='addRow'){
+  if(list(active).length>=200)return toast('This section already has 200 rows.');
+  invalidateApproval();(project.rows[active]??=[]).push({});
+ } else if(removeRow!==undefined){
+  invalidateApproval();list(active).splice(Number(removeRow),1);
+ } else if(removeFile!==undefined){
+  invalidateApproval();project.files.splice(Number(removeFile),1);
+ } else return;
+ $('printSheet').replaceChildren();render();save();
+ if(button.id==='addRow')$('rows').lastElementChild.querySelector('input,select').focus();
+});
+function hasWork(){
+ return Object.entries(project.values).some(([key,value])=>!fields[key]?.fixed&&value&&!(key==='diameter'&&value==='1.75'))||project.files.length||Object.values(project.rows).some(rows=>rows.length);
+}
+$('newProject').onclick=()=>{
+ if(!ready||uploadJob)return toast('The current project is busy.');
+ if(!hasWork()||confirm('Replace the current draft with a blank blueprint? Export first if you want a copy.'))newDraft(blank());
+};
+$('importProject').onclick=()=>{if(ready&&!uploadJob)$('importFile').click();else toast('The current project is busy.');};
+$('importFile').onchange=async event=>{
+ const file=event.target.files[0];
+ event.target.value='';
+ if(!file)return;
+ if(file.size>128*1024*1024)return toast('This JSON file exceeds 128 MB.');
+ const startedFor=project;
+ try{
+  const imported=cleanProject(JSON.parse(await file.text()));
+  if(project!==startedFor||uploadJob)return toast('The active project changed. Try importing again.');
+  if(hasWork()&&!confirm('Replace the current draft with the imported blueprint?'))return;
+  newDraft(imported);toast('Project imported.');
+ }catch(error){toast(error instanceof SyntaxError?'The selected file is not valid JSON.':error.message);}
+};
+$('exportProject').onclick=()=>{
+ if(!ready||uploadJob)return toast('Wait for the project to finish loading.');
+ const name=(V('code')||V('name')||'SeminarDD-blueprint').replace(/[<>:"/\\|?*\u0000-\u001F]/g,'-').trim().slice(0,80)||'SeminarDD-blueprint';
+ download(new Blob([JSON.stringify(project)],{type:'application/json'}),name+'.json');
+};
+$('printProject').onclick=printNow;
+$('previous').onclick=()=>ready&&selectSection(active-1,true);
+$('next').onclick=()=>ready&&(active===15?printNow():selectSection(active+1,true));
+$('sectionPicker').onchange=event=>{if(ready)selectSection(Number(event.target.value),true);};
+window.addEventListener('resize',drawCanvases);
+motion.addEventListener?.('change',drawCanvases);
+sections.forEach(([title],index)=>{
+ const button=document.createElement('button');
+ button.innerHTML='<span>'+String(index+1).padStart(2,'0')+'</span>'+title+'<b aria-hidden="true"></b>';
+ button.onclick=()=>{if(ready)selectSection(index,true);};
+ $('nav').append(button);$('sectionPicker').add(new Option((index+1)+'. '+title,index));
+});
+(async()=>{
+ try{
+  db=await openDB();
+  const stored=await storage('readonly',store=>store.get('current'));
+  if(stored)project=cleanProject(stored);
+  $('saveStatus').textContent=stored?'✓ Local draft restored':'Autosave on · this device';
+ }catch{
+  $('saveStatus').textContent=db?'Could not restore local draft · import an export to recover':'Autosave unavailable · export to keep changes';
+ }
+ ready=true;render();
+})();
+</script>
+</body>
+</html>
